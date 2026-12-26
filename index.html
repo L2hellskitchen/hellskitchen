@@ -1,511 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100b0b">
-
+<meta name="description" content="Hell's Kitchen, servidor privado Lineage II High Five PvP/PvE, actualmente en desarrollo.">
 <title>Hell's Kitchen | Lineage II High Five</title>
-
 <style>
-:root {
-    --gold: #d6a34c;
-    --red: #8f2825;
-    --dark: #100b0b;
-    --panel: #1c1514;
-    --text: #e9dfd2;
-    --muted: #a99b8d;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--dark);
-    color: var(--text);
-    font-family: Georgia, serif;
-}
-
-/* NAVEGACION */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(12,8,8,.97);
-    border-bottom: 1px solid #65402b;
-    padding: 18px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.logo {
-    color: var(--gold);
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-shadow: 0 0 15px #873d25;
-}
-
-nav {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: #ddd0c2;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-nav a:hover {
-    color: var(--gold);
-}
-
-/* PORTADA */
-
-.hero {
-    min-height: 590px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
-
-    background:
-    radial-gradient(ellipse at 50% 40%,
-        rgba(135,45,32,.55),
-        transparent 55%),
-    linear-gradient(180deg,
-        #24120f 0%,
-        #160d0c 55%,
-        #100b0b 100%);
-    border-bottom: 1px solid #583326;
-}
-
-.hero-content {
-    max-width: 900px;
-}
-
-.eyebrow {
-    color: #c99b65;
-    letter-spacing: 7px;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-}
-
-.hero h1 {
-    color: var(--gold);
-    font-size: clamp(38px, 8vw, 82px);
-    letter-spacing: 5px;
-    margin: 25px 0 12px;
-    text-shadow: 0 5px 25px #000;
-}
-
-.hero h2 {
-    font-size: 20px;
-    letter-spacing: 8px;
-    color: #eee2d1;
-}
-
-.hero p {
-    color: #c4b5a6;
-    line-height: 1.8;
-    margin: 25px auto;
-    max-width: 550px;
-}
-
-.status {
-    display: inline-block;
-    padding: 13px 28px;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    background: rgba(0,0,0,.3);
-}
-
-/* BOTONES */
-
-.buttons {
-    margin-top: 32px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.btn {
-    padding: 15px 25px;
-    background: linear-gradient(#a03b2d,#651d1a);
-    border: 1px solid #d29b55;
-    color: white;
-    text-decoration: none;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.btn.secondary {
-    background: transparent;
-    color: var(--gold);
-}
-
-.btn:hover {
-    filter: brightness(1.3);
-}
-
-/* SECCIONES */
-
-section {
-    padding: 75px 7%;
-    text-align: center;
-}
-
-.section-title {
-    color: var(--gold);
-    font-size: 31px;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-}
-
-.separator {
-    width: 85px;
-    height: 2px;
-    background: var(--red);
-    margin: 20px auto 30px;
-}
-
-.description {
-    max-width: 760px;
-    margin: auto;
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-/* RATES */
-
-.rates-section {
-    background: #171110;
-    border-top: 1px solid #36221d;
-    border-bottom: 1px solid #36221d;
-}
-
-.grid {
-    max-width: 1000px;
-    margin: 40px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.card {
-    background: linear-gradient(145deg,#261b19,#171110);
-    border: 1px solid #60402e;
-    padding: 28px 15px;
-    transition: .25s;
-}
-
-.card:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
-}
-
-.card h3 {
-    font-family: Arial, sans-serif;
-    color: #c3ad98;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.value {
-    color: var(--gold);
-    font-size: 36px;
-    margin-top: 15px;
-    font-weight: bold;
-}
-
-/* CARACTERISTICAS */
-
-.features {
-    max-width: 1050px;
-    margin: 40px auto 0;
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-}
-
-.feature {
-    background: var(--panel);
-    border: 1px solid #493027;
-    padding: 30px 20px;
-}
-
-.feature h3 {
-    color: var(--gold);
-    margin-bottom: 13px;
-    letter-spacing: 2px;
-    font-size: 17px;
-}
-
-.feature p {
-    color: var(--muted);
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* LANZAMIENTO */
-
-.launch {
-    background:
-    radial-gradient(ellipse at center,#42201b,#100b0b 75%);
-    border-top: 1px solid #59372a;
-}
-
-.launch h2 {
-    color: var(--gold);
-    font-size: 29px;
-    margin-bottom: 20px;
-}
-
-.launch p {
-    color: var(--muted);
-    line-height: 1.8;
-}
-
-/* PIE */
-
-footer {
-    background: #090606;
-    padding: 35px 15px;
-    text-align: center;
-    border-top: 1px solid #573527;
-}
-
-footer strong {
-    color: var(--gold);
-    letter-spacing: 3px;
-}
-
-footer p {
-    color: #817469;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    margin-top: 12px;
-}
-
-/* TELEFONOS */
-
-@media(max-width:700px) {
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 14px;
-    }
-
-    .hero {
-        min-height: 480px;
-    }
-
-    .hero h1 {
-        letter-spacing: 2px;
-    }
-
-    .hero h2 {
-        letter-spacing: 4px;
-        font-size: 16px;
-    }
-
-    .grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 55px 6%;
-    }
-}
+:root{--gold:#e5b66b;--pale:#f4e1bc;--red:#8d241b;--dark:#100b0b;--muted:#c5b8ab;--line:#78502e;--panel:#1b1311}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:#100b0b;color:#f1e7d9;font:16px/1.6 Georgia,serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #ffcf80;outline-offset:5px}
+header{position:sticky;top:0;z-index:10;background:#100b0bf5;border-bottom:1px solid var(--line);box-shadow:0 3px 25px #000c}
+.nav{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;gap:20px}
+.brand{font-size:19px;font-weight:bold;color:var(--gold);letter-spacing:.04em;white-space:nowrap;text-shadow:0 0 14px #c1361d}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+nav a{padding:9px 14px;text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:.08em;color:var(--pale);transition:.2s}
+nav a:hover,nav a:focus-visible{color:#fff3c7;background:#6a2119}
+.hero{min-height:540px;display:grid;place-items:center;text-align:center;position:relative;padding:65px 24px 82px;background-image:linear-gradient(180deg,#100b0b22 0%,#100b0b00 48%,#100b0b 100%),url("hero.png");background-size:cover;background-position:center;border-bottom:1px solid var(--line)}
+.hero-content{max-width:760px;position:relative;isolation:isolate}
+.hero-content:before{content:"";position:absolute;inset:-35px -40px;z-index:-1;background:radial-gradient(ellipse,#110a08e8 15%,#110a0888 45%,transparent 73%);pointer-events:none}
+.emblem{display:flex;justify-content:center;align-items:center;gap:12px;color:#e9ae62;font-size:39px;line-height:1;text-shadow:0 0 22px #e8481f;margin-bottom:3px}
+.emblem:before,.emblem:after{content:"";display:block;width:60px;height:1px;background:linear-gradient(90deg,transparent,#e9ae62)}
+.emblem:after{transform:rotate(180deg)}
+h1{margin:0;font-size:clamp(40px,5.9vw,83px);font-weight:900;line-height:1.03;text-transform:uppercase;letter-spacing:-.025em;color:#f9d18a;text-shadow:0 2px #874220,0 4px #321b0f,0 7px 15px #000,0 0 38px #a32913}
+.hero-logo{display:block;width:min(100%,660px);height:auto;margin:auto;filter:drop-shadow(0 5px 14px #000)}
+.subtitle{margin:11px 0 0;font-size:clamp(15px,2vw,23px);letter-spacing:.22em;text-transform:uppercase;color:#f1dfbc;text-shadow:0 2px 5px #000}
+.chronicle{display:block;font-size:13px;letter-spacing:.4em;color:var(--gold)}
+.hero p{font-size:20px;font-style:italic;margin:24px auto 20px;text-shadow:0 2px 7px #000,0 0 10px #000}
+.status{display:inline-flex;align-items:center;gap:9px;border:1px solid #b67c43;padding:9px 19px;background:#1d0e0be6;color:#ffcf83;letter-spacing:.1em;font: bold 12px/1.4 Arial,sans-serif;text-transform:uppercase}
+.status:before{content:"";width:8px;height:8px;background:#ffac50;border-radius:50%;box-shadow:0 0 12px #ff7d21}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:10px 22px;border:1px solid #b78144;background:linear-gradient(#912f21,#52110e);box-shadow:inset 0 0 0 2px #1b0d09,0 4px 18px #0007;text-transform:uppercase;font-weight:bold;letter-spacing:.04em;font-size:13px;transition:.2s;color:#fff0d0}
+.btn.alt{background:#191211}
+.btn:hover{background:#a13d28;box-shadow:0 0 22px #a8442870}
+main section:not(.hero){border-bottom:1px solid #51371f}
+.container{max-width:1190px;margin:auto;padding:48px 28px}
+.about{background:radial-gradient(ellipse at right top,#4b201b55,transparent 65%),linear-gradient(110deg,#130d0c,#211512)}
+.about .container{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:26px;max-width:1040px}
+.about-mark{display:grid;place-items:center;width:90px;height:105px;border:1px solid #80542d;color:#ffcf7e;font-size:59px;text-shadow:0 0 18px #a63b1c;background:radial-gradient(ellipse,#68251977,#100b0b)}
+h2{font-size:clamp(23px,3.4vw,35px);margin:0 0 14px;text-transform:uppercase;letter-spacing:.06em;line-height:1.2;color:var(--gold);text-shadow:0 2px 5px #000}
+.about p{margin:0;max-width:780px;line-height:1.7;color:var(--muted)}
+.title{text-align:center;display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:28px}
+.title:before,.title:after{content:"";width:clamp(12px,8vw,80px);height:1px;background:#916333}
+.rates,.features-section{background:radial-gradient(ellipse at bottom,#3b1d1750,transparent 70%),#140e0c}
+.rates-grid,.features{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.card{min-width:0;position:relative;text-align:center;padding:20px 8px 16px;border:1px solid #97643b;background:linear-gradient(160deg,#31231b,#170e0c 58%,#4e190e);box-shadow:inset 0 0 0 3px #160e0b,0 4px 18px #0007;transition:transform .2s,border-color .2s}
+.card:before,.card:after{position:absolute;content:"";width:10px;height:10px;border-color:#ecc17b;border-style:solid}
+.card:before{left:4px;top:4px;border-width:1px 0 0 1px}.card:after{right:4px;bottom:4px;border-width:0 1px 1px 0}
+.card:hover{transform:translateY(-3px);border-color:#f0ce93}
+.symbol{display:block;min-height:41px;font-weight:bold;font-size:29px;line-height:1.3;color:#efbd6d;text-shadow:0 0 17px #a55325}
+.card h3{font-size:12px;letter-spacing:.055em;color:#f1d5a5;text-transform:uppercase;margin:6px 0 4px;line-height:1.3;min-height:32px;display:grid;place-items:center}
+.value{display:block;font-size:37px;line-height:1.1;color:#ffcf83;text-shadow:0 0 15px #b83b25;font-weight:bold}
+.features{grid-template-columns:repeat(4,minmax(0,1fr))}
+.feature{background:linear-gradient(150deg,#271d18,#140f0e);padding:22px 14px}
+.feature h3{font-size:15px;min-height:0;margin:10px 0 8px}
+.feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.launch{text-align:center;background:radial-gradient(ellipse at center,#6e2821,#201010 60%,#100b0b)}
+.launch p{max-width:640px;margin:10px auto;color:#e2d0bf}
+.launch .container{padding:44px 20px}
+footer{text-align:center;padding:29px 20px;background:#0c0807;color:#aa9986;font:13px/1.7 Arial,sans-serif}
+footer strong{color:var(--gold);font-family:Georgia,serif;letter-spacing:.1em}
+footer p{margin:7px 0}
+@media(max-width:900px){.nav{flex-direction:column;gap:3px;padding:8px 12px}nav a{padding:6px 10px}.rates-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.features{grid-template-columns:repeat(2,minmax(0,1fr))}html{scroll-padding-top:116px}.hero{background-position:center;min-height:515px}.hero-content:before{inset:-35px -15px}}
+@media(max-width:480px){nav{gap:0}nav a{font-size:10px;padding:6px 8px}.brand{font-size:17px}.hero{min-height:480px;padding:42px 15px 55px;background-position:27% center}.hero-content:before{inset:-20px 0;background:radial-gradient(ellipse,#100b0bee,#100b0bb0 45%,transparent 75%)}.hero p{font-size:17px}.actions{gap:8px}.btn{font-size:11px;padding:9px 13px}.container{padding:36px 15px}.about .container{display:block}.about-mark{width:47px;height:57px;font-size:32px;margin-bottom:17px}.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{gap:10px}.feature{padding:19px 9px}.feature h3{font-size:12px}.title{gap:9px}.value{font-size:33px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">HELL'S KITCHEN</div>
-
-    <nav>
-        <a href="#home">HOME</a>
-        <a href="#about">SERVER</a>
-        <a href="#rates">RATES</a>
-        <a href="#features">FEATURES</a>
-        <a href="#community">COMMUNITY</a>
-    </nav>
+ <div class="nav"><a class="brand" href="#home">HELL'S KITCHEN</a><nav aria-label="Navegación principal"><a href="#home">Home</a><a href="#about">Server</a><a href="#rates">Rates</a><a href="#features">Features</a><a href="#community">Community</a></nav></div>
 </header>
-
 <main>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-
-        <div class="eyebrow">
-            WELCOME TO THE WORLD OF ADEN
-        </div>
-
-        <h1>HELL'S KITCHEN</h1>
-
-        <h2>LINEAGE II · HIGH FIVE</h2>
-
-        <p>
-            Forge your destiny.<br>
-            Fight for glory. Build your legacy.
-        </p>
-
-        <div class="status">
-            SERVER IN DEVELOPMENT
-        </div>
-
-        <div class="buttons">
-            <a href="#about" class="btn">
-                DISCOVER THE SERVER
-            </a>
-
-            <a href="#community" class="btn secondary">
-                COMMUNITY
-            </a>
-        </div>
-
-    </div>
-</section>
-
-<section id="about">
-
-    <h2 class="section-title">ABOUT THE SERVER</h2>
-    <div class="separator"></div>
-
-    <p class="description">
-        Hell's Kitchen es un proyecto de Lineage II
-        High Five orientado a ofrecer una experiencia
-        equilibrada entre PvP y PvE.
-
-        Prepará tu personaje, formá tu clan y
-        conquistá el mundo de Aden.
-    </p>
-
-</section>
-
-<section class="rates-section" id="rates">
-
-    <h2 class="section-title">SERVER RATES</h2>
-    <div class="separator"></div>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>EXPERIENCE</h3>
-            <div class="value">x10</div>
-        </div>
-
-        <div class="card">
-            <h3>SKILL POINTS</h3>
-            <div class="value">x10</div>
-        </div>
-
-        <div class="card">
-            <h3>ADENA</h3>
-            <div class="value">x10</div>
-        </div>
-
-        <div class="card">
-            <h3>DROP</h3>
-            <div class="value">x2</div>
-        </div>
-
-        <div class="card">
-            <h3>EPIC BOSS DROP</h3>
-            <div class="value">x1</div>
-        </div>
-
-        <div class="card">
-            <h3>RAID BOSS DROP</h3>
-            <div class="value">x1</div>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="features">
-
-    <h2 class="section-title">SERVER FEATURES</h2>
-    <div class="separator"></div>
-
-    <div class="features">
-
-        <div class="feature">
-            <h3>FREE PvP</h3>
-            <p>PvP libre en el mundo de Aden.</p>
-        </div>
-
-        <div class="feature">
-            <h3>TRADITIONAL TRADE</h3>
-            <p>Comercio tradicional entre jugadores.</p>
-        </div>
-
-        <div class="feature">
-            <h3>NPC BUFFER</h3>
-            <p>NPC Buffer disponible.</p>
-        </div>
-
-        <div class="feature">
-            <h3>HIGH FIVE</h3>
-            <p>La experiencia de Lineage II High Five.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="launch" id="community">
-
-    <h2>THE ADVENTURE IS COMING</h2>
-
-    <p>
-        Hell's Kitchen se encuentra actualmente
-        en desarrollo.<br>
-        Próximamente anunciaremos novedades
-        sobre el lanzamiento.
-    </p>
-
-</section>
-
+ <section id="home" class="hero">
+   <div class="hero-content">
+    <h1><img class="hero-logo" src="logo.png" width="2172" height="724" alt="Hell's Kitchen"></h1>
+    <div class="subtitle">Lineage II <span class="chronicle">High Five</span></div>
+    <p>Forjá tu destino.<br>Construí tu legado en el mundo de Aden.</p>
+    <div class="status">Servidor en desarrollo</div>
+    <div class="actions"><a href="#about" class="btn">Descubrí el servidor</a><a href="#community" class="btn alt">Comunidad</a></div>
+   </div>
+ </section>
+ <section id="about" class="about"><div class="container"><div class="about-mark" aria-hidden="true">♜</div><div><h2>About the server</h2><p>Hell's Kitchen es un proyecto de Lineage II High Five orientado a ofrecer una experiencia equilibrada entre PvP y PvE. Prepará tu personaje, formá tu clan y recorré el mundo de Aden.</p></div></div></section>
+ <section id="rates" class="rates"><div class="container"><h2 class="title">Server rates</h2><div class="rates-grid">
+  <article class="card"><span class="symbol" aria-hidden="true">✦</span><h3>Experience</h3><strong class="value">x10</strong></article>
+  <article class="card"><span class="symbol" aria-hidden="true">✧</span><h3>Skill Points</h3><strong class="value">x10</strong></article>
+  <article class="card"><span class="symbol" aria-hidden="true">◉</span><h3>Adena</h3><strong class="value">x10</strong></article>
+  <article class="card"><span class="symbol" aria-hidden="true">◆</span><h3>Drop</h3><strong class="value">x2</strong></article>
+  <article class="card"><span class="symbol" aria-hidden="true">♛</span><h3>Epic Boss Drop</h3><strong class="value">x1</strong></article>
+  <article class="card"><span class="symbol" aria-hidden="true">♜</span><h3>Raid Boss Drop</h3><strong class="value">x1</strong></article>
+ </div></div></section>
+ <section id="features" class="features-section"><div class="container"><h2 class="title">Server features</h2><div class="features">
+  <article class="card feature"><span class="symbol" aria-hidden="true">⚔</span><h3>Free PvP</h3><p>PvP libre en el mundo de Aden.</p></article>
+  <article class="card feature"><span class="symbol" aria-hidden="true">⚖</span><h3>Traditional trade</h3><p>Comercio tradicional entre jugadores.</p></article>
+  <article class="card feature"><span class="symbol" aria-hidden="true">✺</span><h3>NPC Buffer</h3><p>NPC Buffer disponible.</p></article>
+  <article class="card feature"><span class="symbol" aria-hidden="true">♜</span><h3>High Five</h3><p>La experiencia de Lineage II High Five.</p></article>
+ </div></div></section>
+ <section id="community" class="launch"><div class="container"><h2>The adventure is coming</h2><p>Hell's Kitchen se encuentra actualmente en desarrollo. Próximamente anunciaremos novedades sobre el lanzamiento.</p><p>El registro de cuentas y las descargas se habilitarán más adelante.</p></div></section>
 </main>
-
-<footer>
-    <strong>HELL'S KITCHEN</strong>
-    <p>LINEAGE II · HIGH FIVE</p>
-    <p>© 2026 Hell's Kitchen. All rights reserved.</p>
-</footer>
-
+<footer><strong>HELL'S KITCHEN · LINEAGE II HIGH FIVE</strong><p>© 2026 Hell's Kitchen. Proyecto no oficial, no afiliado a NCSOFT.</p></footer>
 </body>
 </html>
