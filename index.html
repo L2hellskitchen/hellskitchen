@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0d">
+<title>Hell's Kitchen | Lineage II High Five</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #100d0d;
+    color: #eee5dc;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #090707;
+    border-bottom: 1px solid #713126;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.logo {
+    color: #d69b43;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #eee5dc;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: #d69b43;
+}
+
+.hero {
+    min-height: 530px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+    linear-gradient(rgba(10,7,7,.55),rgba(10,7,7,.92)),
+    radial-gradient(ellipse at center, #682b22, #100d0d 75%);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 8vw, 76px);
+    color: #d69b43;
+    letter-spacing: 5px;
+    text-shadow: 0 4px 20px #000;
+}
+
+.hero h2 {
+    margin-top: 15px;
+    letter-spacing: 6px;
+    font-size: 20px;
+}
+
+.hero p {
+    margin-top: 20px;
+    color: #c7b8a8;
+    line-height: 1.7;
+}
+
+.status {
+    margin-top: 28px;
+    color: #e4a64c;
+    border: 1px solid #a34d35;
+    padding: 10px 22px;
+    letter-spacing: 2px;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #d69b43;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #bcb0a5;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.rates {
+    background: #191313;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 15px;
+    max-width: 850px;
+    margin: 35px auto 0;
+}
+
+.rate {
+    background: #241b19;
+    border: 1px solid #56332a;
+    padding: 25px 12px;
+    border-radius: 5px;
+}
+
+.rate h3 {
+    color: #b9a18b;
+    font-size: 14px;
+}
+
+.rate p {
+    color: #d69b43;
+    font-size: 29px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    max-width: 850px;
+    margin: 35px auto 0;
+}
+
+.feature {
+    padding: 25px;
+    background: #191313;
+    border: 1px solid #56332a;
+    border-radius: 5px;
+}
+
+.feature h3 {
+    color: #d69b43;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #bcb0a5;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    background: #090707;
+    border-top: 1px solid #56332a;
+    padding: 30px 15px;
+    text-align: center;
+    color: #85786c;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HELL'S KITCHEN</div>
+
+    <nav>
+        <a href="#inicio">HOME</a>
+        <a href="#servidor">SERVER INFO</a>
+        <a href="#rates">RATES</a>
+        <a href="#comunidad">COMMUNITY</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+    <h1>HELL'S KITCHEN</h1>
+    <h2>LINEAGE II · HIGH FIVE</h2>
+
+    <p>
+        Forge your destiny.<br>
+        Enter the world of Hell's Kitchen.
+    </p>
+
+    <div class="status">
+        SERVER IN DEVELOPMENT
+    </div>
+</section>
+
+<section id="servidor">
+    <h2>ABOUT THE SERVER</h2>
+
+    <p class="description">
+        Hell's Kitchen es un proyecto de Lineage II
+        High Five orientado a ofrecer una experiencia
+        equilibrada entre PvP y PvE.
+
+        Prepará tu personaje, formá tu clan y
+        preparate para conquistar el mundo de Aden.
+    </p>
+</section>
+
+<section class="rates" id="rates">
+    <h2>SERVER RATES</h2>
+
+    <div class="grid">
+
+        <div class="rate">
+            <h3>EXPERIENCE</h3>
+            <p>x10</p>
+        </div>
+
+        <div class="rate">
+            <h3>SKILL POINTS</h3>
+            <p>x10</p>
+        </div>
+
+        <div class="rate">
+            <h3>ADENA</h3>
+            <p>x10</p>
+        </div>
+
+        <div class="rate">
+            <h3>DROP</h3>
+            <p>x2</p>
+        </div>
+
+        <div class="rate">
+            <h3>EPIC BOSS DROP</h3>
+            <p>x1</p>
+        </div>
+
+        <div class="rate">
+            <h3>RAID BOSS DROP</h3>
+            <p>x1</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="comunidad">
+    <h2>SERVER FEATURES</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>FREE PvP</h3>
+            <p>PvP libre en el mundo de Aden.</p>
+        </div>
+
+        <div class="feature">
+            <h3>TRADITIONAL TRADE</h3>
+            <p>Comercio tradicional entre jugadores.</p>
+        </div>
+
+        <div class="feature">
+            <h3>NPC BUFFER</h3>
+            <p>NPC Buffer disponible.</p>
+        </div>
+
+        <div class="feature">
+            <h3>HIGH FIVE</h3>
+            <p>La experiencia clásica de Lineage II.</p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    HELL'S KITCHEN · LINEAGE II HIGH FIVE
+    <p>© 2026 Hell's Kitchen. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
