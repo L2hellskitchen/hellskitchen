@@ -67,6 +67,17 @@ footer p{margin:7px 0}
 @media(max-width:900px){.nav{flex-direction:column;gap:3px;padding:8px 12px}nav a{padding:6px 10px}.rates-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.features{grid-template-columns:repeat(2,minmax(0,1fr))}html{scroll-padding-top:116px}.hero{background-position:center;min-height:515px}.hero-content:before{inset:-35px -15px}}
 @media(max-width:480px){nav{gap:0}nav a{font-size:10px;padding:6px 8px}.brand{font-size:17px}.hero{min-height:480px;padding:42px 15px 55px;background-position:27% center}.hero-content:before{inset:-20px 0;background:radial-gradient(ellipse,#100b0bee,#100b0bb0 45%,transparent 75%)}.hero p{font-size:17px}.actions{gap:8px}.btn{font-size:11px;padding:9px 13px}.container{padding:36px 15px}.about .container{display:block}.about-mark{width:47px;height:57px;font-size:32px;margin-bottom:17px}.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{gap:10px}.feature{padding:19px 9px}.feature h3{font-size:12px}.title{gap:9px}.value{font-size:33px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Rotación de fondos: conserva hero.png como respaldo */
+.hero{isolation:isolate;overflow:hidden}
+.hero-background{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-size:cover;background-position:inherit;transition:opacity 1s ease-in-out}
+.hero-background.is-visible{opacity:1}
+.hero-content{z-index:1}
+.hero-toggle{position:absolute;right:20px;bottom:16px;z-index:2;border:1px solid #b78144;background:#100b0be6;color:#f4e1bc;padding:9px 12px;font:12px Arial,sans-serif;cursor:pointer}
+.hero-toggle:hover{background:#62231a}
+.hero-toggle[hidden]{display:none}
+@media(max-width:480px){.hero-toggle{right:12px;bottom:10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hero-background{transition:none!important}}
 </style>
 </head>
 <body>
@@ -75,6 +86,8 @@ footer p{margin:7px 0}
 </header>
 <main>
  <section id="home" class="hero">
+   <div class="hero-background" id="hero-background-a" aria-hidden="true"></div>
+   <div class="hero-background" id="hero-background-b" aria-hidden="true"></div>
    <div class="hero-content">
     <h1><img class="hero-logo" src="logo.png" width="2172" height="724" alt="Hell's Kitchen"></h1>
     <div class="subtitle">Lineage II <span class="chronicle">High Five</span></div>
@@ -82,6 +95,7 @@ footer p{margin:7px 0}
     <div class="status">Servidor en desarrollo</div>
     <div class="actions"><a href="#about" class="btn">Descubrí el servidor</a><a href="#community" class="btn alt">Comunidad</a></div>
    </div>
+   <button type="button" class="hero-toggle" id="hero-toggle" aria-label="Pausar cambio automático de fondo" hidden>Pausar fondos</button>
  </section>
  <section id="about" class="about"><div class="container"><div class="about-mark" aria-hidden="true">♜</div><div><h2>About the server</h2><p>Hell's Kitchen es un proyecto de Lineage II High Five orientado a ofrecer una experiencia equilibrada entre PvP y PvE. Prepará tu personaje, formá tu clan y recorré el mundo de Aden.</p></div></div></section>
  <section id="rates" class="rates"><div class="container"><h2 class="title">Server rates</h2><div class="rates-grid">
@@ -101,5 +115,72 @@ footer p{margin:7px 0}
  <section id="community" class="launch"><div class="container"><h2>The adventure is coming</h2><p>Hell's Kitchen se encuentra actualmente en desarrollo. Próximamente anunciaremos novedades sobre el lanzamiento.</p><p>El registro de cuentas y las descargas se habilitarán más adelante.</p></div></section>
 </main>
 <footer><strong>HELL'S KITCHEN · LINEAGE II HIGH FIVE</strong><p>© 2026 Hell's Kitchen. Proyecto no oficial, no afiliado a NCSOFT.</p></footer>
+
+<script>
+(() => {
+  const a = document.getElementById('hero-background-a');
+  const b = document.getElementById('hero-background-b');
+  const toggle = document.getElementById('hero-toggle');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const delay = 15000;
+  const overlay = 'linear-gradient(180deg,#100b0b22 0%,#100b0b00 48%,#100b0b 100%)';
+  let timer = null;
+  let paused = false;
+  let available = false;
+  let secondVisible = false;
+  function preload(src) {
+    return new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(src);
+      image.onerror = () => resolve(null);
+      image.src = src;
+    });
+  }
+  function setBackground(layer, src) {
+    layer.style.backgroundImage = overlay + ',url("' + src + '")';
+  }
+  function stop() {
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+  }
+  function start() {
+    stop();
+    if (!available || paused || motion.matches || document.hidden) return;
+    timer = setInterval(() => {
+      secondVisible = !secondVisible;
+      b.classList.toggle('is-visible', secondVisible);
+    }, delay);
+  }
+  function syncButton() {
+    toggle.hidden = !available || motion.matches;
+    toggle.textContent = paused ? 'Reanudar fondos' : 'Pausar fondos';
+    toggle.setAttribute('aria-label', paused ? 'Reanudar cambio automático de fondo' : 'Pausar cambio automático de fondo');
+  }
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    syncButton();
+    start();
+  });
+  document.addEventListener('visibilitychange', start);
+  function motionChanged() {
+    syncButton();
+    start();
+  }
+  if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+  else if (motion.addListener) motion.addListener(motionChanged);
+  Promise.all([preload('hero-modelo2.png'), preload('hero-modelo4.png')]).then(([first, second]) => {
+    // Si ninguna carga, se conserva el fondo hero.png original.
+    if (!first && !second) return;
+    setBackground(a, first || second);
+    a.classList.add('is-visible');
+    if (first && second) {
+      setBackground(b, second);
+      available = true;
+      syncButton();
+      start();
+    }
+  });
+})();
+</script>
 </body>
 </html>
