@@ -68,15 +68,45 @@ footer p{margin:7px 0}
 @media(max-width:480px){nav{gap:0}nav a{font-size:10px;padding:6px 8px}.brand{font-size:17px}.hero{min-height:480px;padding:42px 15px 55px;background-position:27% center}.hero-content:before{inset:-20px 0;background:radial-gradient(ellipse,#100b0bee,#100b0bb0 45%,transparent 75%)}.hero p{font-size:17px}.actions{gap:8px}.btn{font-size:11px;padding:9px 13px}.container{padding:36px 15px}.about .container{display:block}.about-mark{width:47px;height:57px;font-size:32px;margin-bottom:17px}.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{gap:10px}.feature{padding:19px 9px}.feature h3{font-size:12px}.title{gap:9px}.value{font-size:33px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-/* Rotación de fondos: conserva hero.png como respaldo */
-.hero{isolation:isolate;overflow:hidden}
-.hero-background{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-size:cover;background-position:inherit;transition:opacity 1s ease-in-out}
+/* Portada panorámica completa, sin recortar personajes */
+.hero{
+  isolation:isolate;
+  overflow:hidden;
+  min-height:max(350px,33.333vw);
+  padding:22px 20px 28px;
+  background-color:var(--dark);
+  background-size:100% auto,100% auto;
+  background-position:top center;
+  background-repeat:no-repeat;
+}
+.hero-background{
+  position:absolute;top:0;left:0;right:0;bottom:auto;
+  width:100%;aspect-ratio:3/1;
+  z-index:0;pointer-events:none;opacity:0;
+  background-size:100% 100%,100% auto;
+  background-position:top center;background-repeat:no-repeat;
+  transition:opacity 1s ease-in-out;
+}
 .hero-background.is-visible{opacity:1}
-.hero-content{z-index:1}
-.hero-toggle{position:absolute;right:20px;bottom:16px;z-index:2;border:1px solid #b78144;background:#100b0be6;color:#f4e1bc;padding:9px 12px;font:12px Arial,sans-serif;cursor:pointer}
-.hero-toggle:hover{background:#62231a}
-.hero-toggle[hidden]{display:none}
-@media(max-width:480px){.hero-toggle{right:12px;bottom:10px;font-size:11px}}
+.hero-content{z-index:1;width:min(100%,680px)}
+.hero-logo{width:min(100%,clamp(350px,40vw,620px))}
+.hero .subtitle{margin:6px 0 0}
+.hero p{margin:14px auto}
+.hero .actions{margin-top:12px}
+.hero .btn{min-height:42px}
+@media(max-width:1000px){
+  /* El panorama ocupa una franja completa; el contenido queda debajo. */
+  .hero{min-height:0;padding:calc(100vw / 3 + 8px) 20px 34px;background-position:top center}
+  .hero-content{width:100%}
+  .hero-content:before{inset:-12px 0;background:radial-gradient(ellipse,#110a0870,transparent 75%)}
+  .hero-logo{width:min(100%,520px)}
+  .hero p{margin:14px auto}
+}
+@media(max-width:480px){
+  .hero{padding:calc(100vw / 3 + 8px) 15px 30px}
+  .hero-logo{width:min(100%,360px)}
+  .hero .subtitle{font-size:15px;letter-spacing:.2em}
+}
 @media(prefers-reduced-motion:reduce){.hero-background{transition:none!important}}
 </style>
 </head>
@@ -95,7 +125,6 @@ footer p{margin:7px 0}
     <div class="status">Servidor en desarrollo</div>
     <div class="actions"><a href="#about" class="btn">Descubrí el servidor</a><a href="#community" class="btn alt">Comunidad</a></div>
    </div>
-   <button type="button" class="hero-toggle" id="hero-toggle" aria-label="Pausar cambio automático de fondo" hidden>Pausar fondos</button>
  </section>
  <section id="about" class="about"><div class="container"><div class="about-mark" aria-hidden="true">♜</div><div><h2>About the server</h2><p>Hell's Kitchen es un proyecto de Lineage II High Five orientado a ofrecer una experiencia equilibrada entre PvP y PvE. Prepará tu personaje, formá tu clan y recorré el mundo de Aden.</p></div></div></section>
  <section id="rates" class="rates"><div class="container"><h2 class="title">Server rates</h2><div class="rates-grid">
@@ -120,12 +149,11 @@ footer p{margin:7px 0}
 (() => {
   const a = document.getElementById('hero-background-a');
   const b = document.getElementById('hero-background-b');
-  const toggle = document.getElementById('hero-toggle');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const delay = 15000;
-  const overlay = 'linear-gradient(180deg,#100b0b22 0%,#100b0b00 48%,#100b0b 100%)';
+  // Desvanecimiento inferior breve: la imagen completa mantiene sus proporciones.
+  const overlay = 'linear-gradient(180deg,transparent 0%,transparent 75%,#100b0b 100%)';
   let timer = null;
-  let paused = false;
   let available = false;
   let secondVisible = false;
   function preload(src) {
@@ -145,38 +173,22 @@ footer p{margin:7px 0}
   }
   function start() {
     stop();
-    if (!available || paused || motion.matches || document.hidden) return;
+    if (!available || motion.matches || document.hidden) return;
     timer = setInterval(() => {
       secondVisible = !secondVisible;
       b.classList.toggle('is-visible', secondVisible);
     }, delay);
   }
-  function syncButton() {
-    toggle.hidden = !available || motion.matches;
-    toggle.textContent = paused ? 'Reanudar fondos' : 'Pausar fondos';
-    toggle.setAttribute('aria-label', paused ? 'Reanudar cambio automático de fondo' : 'Pausar cambio automático de fondo');
-  }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    syncButton();
-    start();
-  });
   document.addEventListener('visibilitychange', start);
-  function motionChanged() {
-    syncButton();
-    start();
-  }
-  if (motion.addEventListener) motion.addEventListener('change', motionChanged);
-  else if (motion.addListener) motion.addListener(motionChanged);
+  if (motion.addEventListener) motion.addEventListener('change', start);
+  else if (motion.addListener) motion.addListener(start);
   Promise.all([preload('hero-modelo2.png'), preload('hero-modelo4.png')]).then(([first, second]) => {
-    // Si ninguna carga, se conserva el fondo hero.png original.
     if (!first && !second) return;
     setBackground(a, first || second);
     a.classList.add('is-visible');
     if (first && second) {
       setBackground(b, second);
       available = true;
-      syncButton();
       start();
     }
   });
