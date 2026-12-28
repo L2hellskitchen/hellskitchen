@@ -110,6 +110,42 @@ footer p{margin:7px 0}
   .hero .subtitle{font-size:15px;letter-spacing:.2em}
 }
 @media(prefers-reduced-motion:reduce){.hero-background{transition:none!important}}
+
+/* Estado del servidor: consulta HTTPS independiente del registro. */
+.server-status{background:linear-gradient(115deg,#160e0c,#291914 55%,#160e0c)}
+.server-status .container{max-width:1150px;padding:28px 28px 25px}
+.server-status .title{margin-bottom:19px;font-size:clamp(21px,3vw,29px)}
+.server-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.server-status-item{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 19px;background:linear-gradient(155deg,#29201a,#160f0d);border:1px solid #78502e;box-shadow:inset 0 0 0 2px #170f0d}
+.server-status-item h3{margin:0;color:var(--pale);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.server-state{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:#c5b8ab;font:bold 12px/1.4 Arial,sans-serif}
+.server-state:before{content:"";width:9px;height:9px;border-radius:50%;background:#a79a8c;flex:none}
+.server-state[data-state="online"]{color:#93e4a6}.server-state[data-state="online"]:before{background:#4bdd79;box-shadow:0 0 11px #4bdd7977}
+.server-state[data-state="offline"]{color:#ff9c87}.server-state[data-state="offline"]:before{background:#ff6355;box-shadow:0 0 11px #ff635577}
+.players-count{color:var(--gold);font:bold 25px/1.15 Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.server-status-note{margin:12px 0 0;text-align:center;color:var(--muted);font:12px/1.5 Arial,sans-serif}
+@media(max-width:900px){.server-status-item{flex-direction:column;text-align:center;padding:13px 8px;gap:8px}.server-status .container{padding:23px 15px}}
+@media(max-width:480px){.server-status-grid{gap:6px}.server-status-item h3{font-size:10px;letter-spacing:0}.server-state{font-size:10px;gap:4px}.server-state:before{width:7px;height:7px}.players-count{font-size:21px}}
+
+
+/* Lista de personajes conectados, bajo demanda. */
+.online-roster{margin-top:17px;border:1px solid #78502e;background:linear-gradient(150deg,#211613,#160f0d)}
+.online-roster summary{cursor:pointer;padding:13px 17px;color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:.065em;text-transform:uppercase}
+.online-roster summary:focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+.online-roster[open] summary{border-bottom:1px solid #78502e}
+.roster-body{padding:0 15px 15px}
+.roster-message{color:var(--muted);font:13px/1.5 Arial,sans-serif;margin:13px 0}
+.roster-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.roster-table-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.roster-table{border-collapse:collapse;width:100%;min-width:460px;text-align:left;font-size:14px}
+.roster-table th{background:#2d1d16;color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.roster-table th,.roster-table td{padding:11px 12px;border-bottom:1px solid #51371f;overflow-wrap:anywhere}
+.roster-table td{color:#e9dbca}
+.roster-table td:nth-child(2),.roster-table td:nth-child(4),.roster-table td:nth-child(5),.roster-table th:nth-child(2),.roster-table th:nth-child(4),.roster-table th:nth-child(5){text-align:center;font-variant-numeric:tabular-nums}
+.roster-table tbody tr:nth-child(even){background:#ffffff05}
+.roster-table tbody tr:last-child td{border-bottom:none}
+@media(max-width:480px){.roster-body{padding:0 9px 10px}.roster-table th,.roster-table td{padding:8px}.roster-table{font-size:12px;min-width:365px}.roster-table th{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -127,6 +163,30 @@ footer p{margin:7px 0}
     <div class="status">Servidor en desarrollo</div>
     <div class="actions"><a href="#about" class="btn">Descubrí el servidor</a><a href="#community" class="btn alt">Comunidad</a></div>
    </div>
+ </section>
+ <section class="server-status" id="status" aria-labelledby="status-heading">
+  <div class="container">
+   <h2 id="status-heading" class="title">Server status</h2>
+   <div class="server-status-grid" aria-live="polite" aria-atomic="true">
+    <article class="server-status-item"><h3>Login Server</h3><span class="server-state" id="login-status" data-state="unknown">Consultando</span></article>
+    <article class="server-status-item"><h3>Game Server</h3><span class="server-state" id="game-status" data-state="unknown">Consultando</span></article>
+    <article class="server-status-item"><h3>Players online</h3><strong class="players-count" id="players-online" aria-label="Cantidad no disponible">—</strong></article>
+   </div>
+   <p class="server-status-note" id="status-note">Consultando disponibilidad del servidor…</p>
+   <details class="online-roster" id="online-roster">
+    <summary>Ver jugadores conectados</summary>
+    <div class="roster-body">
+     <p class="roster-message" id="online-message" role="status" aria-live="polite">La lista se carga al abrir esta sección.</p>
+     <div class="roster-table-wrap" id="online-table-wrap" role="region" aria-label="Lista de jugadores conectados" tabindex="0" hidden>
+      <table class="roster-table" aria-label="Jugadores conectados">
+       <thead><tr><th scope="col">Personaje</th><th scope="col">Nivel</th><th scope="col">Clase</th><th scope="col">PvP</th><th scope="col">PK</th></tr></thead>
+       <tbody id="lista-jugadores-online"></tbody>
+      </table>
+     </div>
+    </div>
+   </details>
+   <noscript><p class="server-status-note">Activá JavaScript para consultar el estado en tiempo real.</p></noscript>
+  </div>
  </section>
  <section id="about" class="about"><div class="container"><div class="about-mark" aria-hidden="true">♜</div><div><h2>About the server</h2><p>Hell's Kitchen es un proyecto de Lineage II High Five orientado a ofrecer una experiencia equilibrada entre PvP y PvE. Prepará tu personaje, formá tu clan y recorré el mundo de Aden.</p></div></div></section>
  <section id="rates" class="rates"><div class="container"><h2 class="title">Server rates</h2><div class="rates-grid">
@@ -196,5 +256,6 @@ footer p{margin:7px 0}
   });
 })();
 </script>
+<script src="status.js" defer></script>
 </body>
 </html>
